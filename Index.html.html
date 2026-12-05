@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PXLR. Design and technology solutions — coming soon</title>
+<meta name="description" content="PXLR is a design and technology studio. The new site is loading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;--ink:#fff;--mute:#8a8a8a;--ring:#262626;--line:#1f1f1f;
+  --sans:"Montserrat",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.ring{position:fixed;right:-18vmin;bottom:-18vmin;width:62vmin;height:62vmin;border-radius:50%;
+  border:calc(62vmin*.2) solid var(--ring);z-index:0;pointer-events:none;transition:transform .4s ease-out}
+main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(24px,5vw,64px)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.logo{position:relative;font-weight:800;font-size:2.6rem;letter-spacing:-.07em;line-height:1}
+.logo::before,.logo::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.logo:hover::before{opacity:1;clip-path:inset(0 0 55% 0);animation:g1 .5s steps(6) 1}
+.logo:hover::after{opacity:1;clip-path:inset(50% 0 0 0);animation:g2 .5s steps(6) 1}
+@keyframes g1{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes g2{20%{transform:translateX(7px)}40%{transform:translateX(-6px)}60%{transform:translateX(3px)}100%{transform:none}}
+.logo i{font-style:normal}
+.status{display:flex;align-items:center;gap:10px;padding-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{margin:0;font-weight:800;font-size:clamp(1.7rem,5.6vw,4.2rem);line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
+h1 span{display:block}
+.word{min-height:1em;white-space:nowrap}
+.caret{display:inline-block;width:.07em;height:.82em;background:var(--ink);margin-left:.06em;vertical-align:-.04em;animation:blink 1s steps(2) infinite}
+.sub{max-width:36ch;margin:24px 0 0;font-weight:500;font-size:.95rem;line-height:1.5;color:#cfcfcf}
+.load{margin-top:36px;max-width:420px}
+.bar{height:6px;background:#1c1c1c;margin-top:12px}
+.bar b{display:block;height:100%;width:0;background:var(--ink)}
+.row{display:flex;justify-content:space-between}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid #555;padding-bottom:2px;transition:border-color .2s}
+a:hover,a:focus-visible{border-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cta{display:inline-block;margin-top:32px;font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:16px 24px;background:var(--ink);color:#000;border:0;transition:transform .2s,background .2s}
+.cta:hover,.cta:focus-visible{background:#d8d8d8;transform:translateY(-2px)}
+.cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cup{position:relative;display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;margin:32px 0 0 16px;vertical-align:top;background:none;border:1px solid #333;color:var(--ink);cursor:pointer;padding:0;transition:border-color .2s}
+.cup:hover,.cup:focus-visible{border-color:var(--ink)}
+.cup:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cup svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.cup .steam{opacity:.5}
+.cup:hover .steam,.cup:focus-visible .steam{animation:rise 1.2s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(2px);opacity:0}50%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
+.tip{position:absolute;left:0;bottom:calc(100% + 12px);white-space:nowrap;background:var(--ink);color:#000;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;padding:10px 14px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s}
+.cup:hover .tip,.cup:focus .tip,.cup:focus-visible .tip{opacity:1;transform:none}
+@media(max-width:560px){.logo{font-size:2.1rem}.status .mono{display:none}}
+@media(prefers-reduced-motion:reduce){.dot,.caret,.logo::before,.logo::after,.cup .steam{animation:none}.ring{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="px" aria-hidden="true"></canvas>
+<div class="ring" id="ring" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="logo" data-t="pxlr." aria-label="PXLR">pxlr<i>.</i></div>
+    <div class="status"><span class="dot"></span><span class="mono">Site loading</span></div>
+  </header>
+
+  <section>
+    <h1>
+      <span>Something</span>
+      <span>sharp is</span>
+      <span>coming.</span>
+    </h1>
+    <p class="sub">PXLR is a design and technology studio. We’re building our new home, one pixel at a time.</p>
+    <div class="load" role="progressbar" aria-label="Site loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87">
+      <div class="row mono"><span id="what">Brand identity</span><span id="pct">0%</span></div>
+      <div class="bar"><b id="fill"></b></div>
+    </div>
+    <a class="cta" href="mailto:aditi@pxlrstudio.com?subject=Project%20with%20PXLR">Start a project</a>
+    <a class="cup" href="https://www.google.com/maps/search/coffee+places+near+me" target="_blank" rel="noopener noreferrer" aria-label="It’s your sign to have a coffee. Find coffee places near you"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="steam"><path d="M8 2v3M12 2v3M16 2v3"/></g><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="tip">It’s your sign to have a coffee.</span></a>
+  </section>
+
+  <footer>
+    <span class="mono">Design and technology solutions</span>
+    <span class="mono">Durg, India &nbsp;<a href="mailto:aditi@pxlrstudio.com">aditi@pxlrstudio.com</a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Loading bar that cycles through what PXLR makes */
+  var words=["Brand identity","Websites","Apps","UI / UX","Print","Motion"];
+  var what=document.getElementById("what"),pct=document.getElementById("pct"),fill=document.getElementById("fill");
+  var wi=0;
+  function setPct(v){pct.textContent=v+"%";fill.style.width=v+"%"}
+  if(reduce){setPct(87)}else{
+    var v=0,t=setInterval(function(){v+=1;setPct(v);if(v>=87)clearInterval(t)},22);
+  }
+  setInterval(function(){wi=(wi+1)%words.length;what.textContent=words[wi]},1800);
+
+  /* Pixel grid: squares light up around the cursor and twinkle at random */
+  var c=document.getElementById("px"),x=c.getContext("2d");
+  var S=14,G=1,cols,rows,cells,mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){
+    var w=innerWidth,h=innerHeight;
+    c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    cols=Math.ceil(w/S);rows=Math.ceil(h/S);
+    cells=new Float32Array(cols*rows);
+    for(var i=0;i<cells.length;i++)cells[i]=0;
+  }
+  size();addEventListener("resize",size);
+  addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;
+    document.getElementById("ring").style.transform="translate("+((e.clientX/innerWidth-.5)*-24)+"px,"+((e.clientY/innerHeight-.5)*-24)+"px)"});
+  addEventListener("pointerleave",function(){mx=my=-999});
+  function frame(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    
+    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+      var k=j*cols+i,cx=i*S+S/2,cy=j*S+S/2;
+      var d=Math.hypot(cx-mx,cy-my),near=d<S*.7?1:0:0;
+      if(near>cells[k])cells[k]=near;
+      var a=cells[k];
+      if(a>0.02){x.fillStyle="rgba(255,255,255,"+Math.min(a*.55,.6)+")";x.fillRect(i*S+G,j*S+G,S-G*2,S-G*2)}
+      
+      cells[k]=a*.86;
+    }
+    if(mx>0){var ci=Math.floor(mx/S),cj=Math.floor(my/S);x.fillStyle="#fff";x.fillRect(ci*S+G,cj*S+G,S-G*2,S-G*2)}
+    if(!reduce)requestAnimationFrame(frame)
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
