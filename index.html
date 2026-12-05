@@ -12,20 +12,24 @@
   color-scheme:dark;
   --bg:#000;--ink:#fff;--mute:#8a8a8a;--ring:#262626;--line:#1f1f1f;
   --sans:"Montserrat",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,64px);
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:inherit}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none}
 .ring{position:fixed;right:-18vmin;bottom:-18vmin;width:62vmin;height:62vmin;border-radius:50%;
   border:calc(62vmin*.2) solid var(--ring);z-index:0;pointer-events:none;transition:transform .4s ease-out}
-main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(24px,5vw,64px)}
+main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  gap:clamp(24px,6vh,56px);
+  padding:var(--pad);
+  padding-left:max(var(--pad),env(safe-area-inset-left,0px));
+  padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.logo{position:relative;font-weight:800;font-size:2.6rem;letter-spacing:-.07em;line-height:1}
+.logo{position:relative;font-weight:800;font-size:clamp(2rem,1.6rem + 1.6vw,3rem);letter-spacing:-.07em;line-height:1}
 .logo::before,.logo::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
 .logo:hover::before{opacity:1;clip-path:inset(0 0 55% 0);animation:g1 .5s steps(6) 1}
 .logo:hover::after{opacity:1;clip-path:inset(50% 0 0 0);animation:g2 .5s steps(6) 1}
@@ -33,35 +37,80 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
 @keyframes g2{20%{transform:translateX(7px)}40%{transform:translateX(-6px)}60%{transform:translateX(3px)}100%{transform:none}}
 .logo i{font-style:normal}
 .status{display:flex;align-items:center;gap:10px;padding-top:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7);animation:blink 1.1s steps(2) infinite}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7);animation:blink 1.1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-h1{margin:0;font-weight:800;font-size:clamp(1.7rem,5.6vw,4.2rem);line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
+h1{margin:0;font-weight:800;font-size:clamp(1.9rem,min(8.5vw,13vh),6.5rem);line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
 h1 span{display:block}
 .word{min-height:1em;white-space:nowrap}
 .caret{display:inline-block;width:.07em;height:.82em;background:var(--ink);margin-left:.06em;vertical-align:-.04em;animation:blink 1s steps(2) infinite}
-.sub{max-width:36ch;margin:24px 0 0;font-weight:500;font-size:.95rem;line-height:1.5;color:#cfcfcf}
-.load{margin-top:36px;max-width:420px}
+.sub{max-width:36ch;margin:clamp(16px,3vh,24px) 0 0;font-weight:500;font-size:clamp(.9rem,.85rem + .25vw,1.05rem);line-height:1.5;color:#cfcfcf}
+.load{margin-top:clamp(24px,5vh,36px);width:100%;max-width:420px}
 .bar{height:6px;background:#1c1c1c;margin-top:12px}
 .bar b{display:block;height:100%;width:0;background:var(--ink)}
-.row{display:flex;justify-content:space-between}
-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
-a{color:var(--ink);text-decoration:none;border-bottom:1px solid #555;padding-bottom:2px;transition:border-color .2s}
+.row{display:flex;justify-content:space-between;gap:12px}
+.row span{min-width:0}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid #555;padding-bottom:2px;transition:border-color .2s;overflow-wrap:anywhere}
 a:hover,a:focus-visible{border-color:var(--ink)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.cta{display:inline-block;margin-top:32px;font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+.actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;margin-top:clamp(20px,4vh,32px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
   padding:16px 24px;background:var(--ink);color:#000;border:0;transition:transform .2s,background .2s}
 .cta:hover,.cta:focus-visible{background:#d8d8d8;transform:translateY(-2px)}
 .cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.cup{position:relative;display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;margin:32px 0 0 16px;vertical-align:top;background:none;border:1px solid #333;color:var(--ink);cursor:pointer;padding:0;transition:border-color .2s}
+.cup{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:50px;height:50px;background:none;border:1px solid #333;color:var(--ink);cursor:pointer;padding:0;transition:border-color .2s}
 .cup:hover,.cup:focus-visible{border-color:var(--ink)}
 .cup:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .cup svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
 .cup .steam{opacity:.5}
 .cup:hover .steam,.cup:focus-visible .steam{animation:rise 1.2s ease-in-out infinite}
 @keyframes rise{0%{transform:translateY(2px);opacity:0}50%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
-.tip{position:absolute;left:0;bottom:calc(100% + 12px);white-space:nowrap;background:var(--ink);color:#000;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;padding:10px 14px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s}
+.tip{position:absolute;left:0;bottom:calc(100% + 12px);width:max-content;max-width:min(280px,calc(100vw - 2 * var(--pad)));background:var(--ink);color:#000;font-family:var(--mono);font-size:.72rem;line-height:1.4;letter-spacing:.12em;padding:10px 14px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s}
 .cup:hover .tip,.cup:focus .tip,.cup:focus-visible .tip{opacity:1;transform:none}
-@media(max-width:560px){.logo{font-size:2.1rem}.status .mono{display:none}}
+
+/* Large screens: keep the line length and layout from stretching too far */
+@media(min-width:1600px){
+  .mono{font-size:.8rem}
+  .load{max-width:480px}
+}
+
+/* Tablets and small laptops */
+@media(max-width:900px){
+  .ring{right:-24vmin;bottom:-24vmin;width:70vmin;height:70vmin;border-width:calc(70vmin*.2)}
+}
+
+/* Phones */
+@media(max-width:560px){
+  .status .mono{display:none}
+  .mono{letter-spacing:.16em}
+  .ring{right:-30vmin;bottom:-30vmin;width:80vmin;height:80vmin;border-width:calc(80vmin*.2)}
+  .actions{flex-wrap:nowrap}
+  .cta{flex:1 1 auto;padding:16px 16px;letter-spacing:.14em}
+  .tip{left:auto;right:0}
+  footer{flex-direction:column;align-items:flex-start}
+}
+
+/* Very narrow phones */
+@media(max-width:340px){
+  .cta{font-size:.72rem;letter-spacing:.1em}
+  .mono{font-size:.66rem}
+}
+
+/* Landscape phones and other short screens */
+@media(max-height:520px){
+  main{gap:20px}
+  h1{font-size:clamp(1.5rem,min(7vw,15vh),3rem)}
+  .sub{margin-top:12px}
+  .load{margin-top:16px}
+  .actions{margin-top:16px}
+  footer{padding-top:12px}
+}
+
+/* Touch devices: no hover, so the extra glitch/hover effects stay quiet */
+@media(hover:none){
+  .cta:hover{transform:none}
+}
+
 @media(prefers-reduced-motion:reduce){.dot,.caret,.logo::before,.logo::after,.cup .steam{animation:none}.ring{transition:none}}
 </style>
 </head>
@@ -85,8 +134,10 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
       <div class="row mono"><span id="what">Brand identity</span><span id="pct">0%</span></div>
       <div class="bar"><b id="fill"></b></div>
     </div>
-    <a class="cta" href="mailto:aditi@pxlrstudio.com?subject=Project%20with%20PXLR">Start a project</a>
-    <a class="cup" href="https://www.google.com/maps/search/coffee+places+near+me" target="_blank" rel="noopener noreferrer" aria-label="It’s your sign to have a coffee. Find coffee places near you"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="steam"><path d="M8 2v3M12 2v3M16 2v3"/></g><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="tip">It’s your sign to have a coffee.</span></a>
+    <div class="actions">
+      <a class="cta" href="mailto:aditi@pxlrstudio.com?subject=Project%20with%20PXLR">Start a project</a>
+      <a class="cup" href="https://www.google.com/maps/search/coffee+places+near+me" target="_blank" rel="noopener noreferrer" aria-label="It’s your sign to have a coffee. Find coffee places near you"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="steam"><path d="M8 2v3M12 2v3M16 2v3"/></g><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="tip">It’s your sign to have a coffee.</span></a>
+    </div>
   </section>
 
   <footer>
@@ -109,37 +160,51 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   }
   setInterval(function(){wi=(wi+1)%words.length;what.textContent=words[wi]},1800);
 
-  /* Pixel grid: squares light up around the cursor and twinkle at random */
-  var c=document.getElementById("px"),x=c.getContext("2d");
-  var S=14,G=1,cols,rows,cells,mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,2);
+  /* Pixel grid: squares light up around the cursor or finger and fade out */
+  var c=document.getElementById("px"),x=c.getContext("2d"),ring=document.getElementById("ring");
+  var S=14,G=1,cols,rows,cells,mx=-999,my=-999,dpr=Math.min(window.devicePixelRatio||1,2),rt;
   function size(){
-    var w=innerWidth,h=innerHeight;
+    var w=window.innerWidth,h=window.innerHeight;
+    /* Cell size scales with the screen so the grid stays light on big displays */
+    S=w>=1800?20:w<600?12:14;
+    dpr=Math.min(window.devicePixelRatio||1,2);
     c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
     cols=Math.ceil(w/S);rows=Math.ceil(h/S);
     cells=new Float32Array(cols*rows);
-    for(var i=0;i<cells.length;i++)cells[i]=0;
+    if(reduce)frame();
   }
-  size();addEventListener("resize",size);
-  addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;
-    document.getElementById("ring").style.transform="translate("+((e.clientX/innerWidth-.5)*-24)+"px,"+((e.clientY/innerHeight-.5)*-24)+"px)"});
+  function onResize(){clearTimeout(rt);rt=setTimeout(size,100)}
+  addEventListener("resize",onResize);
+  addEventListener("orientationchange",onResize);
+  addEventListener("pointermove",function(e){
+    mx=e.clientX;my=e.clientY;
+    if(e.pointerType==="mouse"){
+      ring.style.transform="translate("+((e.clientX/innerWidth-.5)*-24)+"px,"+((e.clientY/innerHeight-.5)*-24)+"px)";
+    }
+  });
+  addEventListener("pointerdown",function(e){mx=e.clientX;my=e.clientY});
   addEventListener("pointerleave",function(){mx=my=-999});
+  addEventListener("pointercancel",function(){mx=my=-999});
+  addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")mx=my=-999});
   function frame(){
     x.clearRect(0,0,innerWidth,innerHeight);
-    
     for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
       var k=j*cols+i,cx=i*S+S/2,cy=j*S+S/2;
-      var d=Math.hypot(cx-mx,cy-my),near=d<S*.7?1:0:0;
+      var d=Math.hypot(cx-mx,cy-my),near=d<S*.7?1:0;
       if(near>cells[k])cells[k]=near;
       var a=cells[k];
       if(a>0.02){x.fillStyle="rgba(255,255,255,"+Math.min(a*.55,.6)+")";x.fillRect(i*S+G,j*S+G,S-G*2,S-G*2)}
-      
       cells[k]=a*.86;
     }
     if(mx>0){var ci=Math.floor(mx/S),cj=Math.floor(my/S);x.fillStyle="#fff";x.fillRect(ci*S+G,cj*S+G,S-G*2,S-G*2)}
     if(!reduce)requestAnimationFrame(frame)
   }
-  frame();
+  size();
+  if(!reduce)frame();
 })();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
